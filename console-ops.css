@@ -1,0 +1,230 @@
+/* ==========================================================================
+   ATHAR · the console's second half, styled to match the paper console
+
+   master-hq.html carries the console's own style block. This file only adds
+   the pieces the new screens need: rows with a room on the right, severity
+   pills, the restore plan and its path list. Every rule is scoped to
+   #master-hq-admin so nothing here can reach the room.
+
+   Colours are the console's own: paper #FFFDFA, border #E6DFD5, ink #2A211C,
+   the same red #C0392B for a real fault and the same amber #B4791F for a
+   warning, so a new screen does not look like a different product.
+   ========================================================================== */
+
+#master-hq-admin .ops-list { display: block; }
+
+#master-hq-admin .ops-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid #F0EAE2;
+    text-align: left;
+}
+#master-hq-admin .ops-row:first-child { border-top: 0; padding-top: 0; }
+#master-hq-admin .ops-row-main { min-width: 0; flex: 1 1 auto; }
+#master-hq-admin .ops-row-t {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2A211C;
+    margin: 0;
+    line-height: 1.45;
+    word-break: break-word;
+}
+#master-hq-admin .ops-row-s {
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #7A6F66;
+    margin: 4px 0 0;
+    word-break: break-word;
+}
+#master-hq-admin .ops-row-f {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #A79C91;
+    margin: 4px 0 0;
+    word-break: break-all;
+}
+#master-hq-admin .ops-row-side {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+#master-hq-admin .ops-row-room {
+    font-size: 10px;
+    font-weight: 700;
+    color: #8A8078;
+    white-space: nowrap;
+    max-width: 34vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#master-hq-admin .ops-pill {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid #E6DFD5;
+    background: #fff;
+    color: #7A6F66;
+    vertical-align: 1px;
+    white-space: nowrap;
+}
+#master-hq-admin .ops-pill.ok { color: #2F7A55; border-color: #CFE4D8; background: #F4FAF6; }
+#master-hq-admin .ops-pill.warn { color: #96631A; border-color: #EFDDBE; background: #FDF8EE; }
+#master-hq-admin .ops-pill.bad { color: #A82F22; border-color: #EFD3CE; background: #FFF6F4; }
+
+#master-hq-admin .ops-room {
+    border: 1px solid #E6DFD5;
+    border-radius: 14px;
+    background: #fff;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+#master-hq-admin .ops-room-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+#master-hq-admin .ops-room-id { min-width: 0; }
+#master-hq-admin .ops-room-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2A211C;
+    margin: 0;
+    word-break: break-word;
+}
+#master-hq-admin .ops-room-key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    color: #A79C91;
+    margin: 3px 0 0;
+    word-break: break-all;
+}
+#master-hq-admin .ops-room-tags { display: flex; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }
+#master-hq-admin .ops-room-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 11px;
+    padding-top: 11px;
+    border-top: 1px solid #F0EAE2;
+}
+@media (min-width: 720px) {
+    #master-hq-admin .ops-room-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+#master-hq-admin .ops-k {
+    display: block;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #A79C91;
+}
+#master-hq-admin .ops-v {
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #4E453F;
+    margin: 3px 0 8px;
+    word-break: break-word;
+}
+#master-hq-admin .ops-warn-t { color: #B4791F; font-weight: 700; }
+#master-hq-admin .ops-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: #5E544C;
+    word-break: break-all;
+}
+#master-hq-admin .ops-room-findings {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #F0EAE2;
+}
+#master-hq-admin .ops-room-findings .ops-row-s { margin-top: 5px; }
+#master-hq-admin .ops-room-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+#master-hq-admin .ops-room-actions .hq-mini { flex: 0 0 auto; }
+#master-hq-admin .hq-mini[disabled] { opacity: .4; cursor: default; }
+
+#master-hq-admin .ops-plan {
+    border: 1px solid #E6DFD5;
+    border-radius: 14px;
+    background: #FFFDFA;
+    padding: 14px;
+    margin-top: 10px;
+    text-align: left;
+}
+#master-hq-admin .ops-plan .hq-stats { margin: 10px 0 12px; }
+#master-hq-admin .ops-paths {
+    max-height: 220px;
+    overflow: auto;
+    margin: 8px 0 12px;
+    padding: 8px 10px 8px 26px;
+    border: 1px solid #F0EAE2;
+    border-radius: 10px;
+    background: #fff;
+    list-style: disc;
+}
+#master-hq-admin .ops-paths li {
+    font-size: 10.5px;
+    color: #5E544C;
+    line-height: 1.7;
+    word-break: break-all;
+}
+#master-hq-admin .ops-confirm {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7A6F66;
+    margin: 6px 0 10px;
+}
+#master-hq-admin .ops-inp {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 6px;
+    padding: 9px 11px;
+    font-size: 12px;
+}
+#master-hq-admin .ops-msg {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 10px 0 0;
+    color: #7A6F66;
+}
+#master-hq-admin .ops-msg.ok { color: #2F7A55; }
+#master-hq-admin .ops-msg.bad { color: #A82F22; }
+#master-hq-admin .ops-probe {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #F0EAE2;
+}
+#master-hq-admin .ops-probe .ops-row-s { margin-top: 5px; }
+
+/* A row whose action button is wider than the space left for it used to push
+   past the right edge of a 390-wide console. On a narrow screen the action
+   drops under the text instead of overflowing. */
+@media (max-width: 520px) {
+    #master-hq-admin .ops-row { flex-wrap: wrap; }
+    #master-hq-admin .ops-row-side {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+    #master-hq-admin .ops-row-side .hq-mini { white-space: nowrap; }
+}

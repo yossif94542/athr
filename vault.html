@@ -21906,6 +21906,15 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                         mc.src = 'master-console.js?v=1';
                         document.body.appendChild(mc);
                     }
+                    /* the console's second half - rooms, access, integrity,
+                       repair - loaded the same way and nowhere else, so a
+                       couple's page still carries none of it */
+                    if (!document.getElementById('zk-console-ops-js')) {
+                        var co = document.createElement('script');
+                        co.id = 'zk-console-ops-js';
+                        co.src = 'console-ops.js?v=1';
+                        document.body.appendChild(co);
+                    }
                 } catch (e) { }
                 try { if (window.initMasterHQValues) window.initMasterHQValues(); } catch (e) { }
                 try { if (window.loadMasterInvites) window.loadMasterInvites(); } catch (e) { }

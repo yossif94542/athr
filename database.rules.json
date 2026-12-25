@@ -266,6 +266,25 @@
         ".validate": "newData.hasChildren(['at','action','target','actor','result']) && newData.child('at').isNumber() && newData.child('action').isString() && newData.child('action').val().length <= 60 && newData.child('target').isString() && newData.child('target').val().length <= 120 && newData.child('actor').isString() && newData.child('result').isString() && newData.child('result').val().length <= 40"
       }
     },
+    "repairs": {
+      ".read": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+      ".indexOn": [
+        "at"
+      ],
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+        ".validate": "newData.hasChildren(['at','kind','target','actor','plan','result']) && newData.child('at').isNumber() && newData.child('kind').isString() && newData.child('kind').val().length <= 60 && newData.child('target').isString() && newData.child('target').val().length <= 200 && newData.child('actor').isString() && newData.child('actor').val().length <= 120 && newData.child('plan').isString() && newData.child('plan').val().length <= 4200 && newData.child('result').isString() && newData.child('result').val().length <= 40"
+      }
+    },
+    "vault_backups": {
+      ".read": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+      "$folder": {
+        "$stamp": {
+          ".write": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+          ".validate": "newData.hasChildren(['at','by','data']) && newData.child('at').isNumber() && newData.child('by').isString() && newData.child('by').val().length <= 120 && newData.child('data').exists()"
+        }
+      }
+    },
     "together": {
       "$vault": {
         "day": {
